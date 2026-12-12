@@ -86,6 +86,17 @@
         #toTop.show { opacity: 1; transform: none; pointer-events: auto; }
         #toTop:hover { transform: translateY(-3px); }
 
+        /* ---------- Cartes métier (image manquante) ---------- */
+        .carte-btn .missing-content { display: none !important; }
+        .carte-btn.missing .missing-content { display: flex !important; }
+        .carte-btn.missing .ok-content { display: none !important; }
+        .carte-btn.missing { cursor: default; }
+        .carte-btn.missing img { display: none; }
+
+        /* ---------- Documents ---------- */
+        .doc-link { transition: border-color .2s, color .2s, transform .2s; }
+        .doc-link:hover { transform: translateX(3px); }
+
         /* ---------- Accessibilité : on coupe les animations si demandé par l'OS ---------- */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -179,28 +190,68 @@
     </section>
 
     <section id="metiers" class="py-20 px-6 max-w-4xl mx-auto border-t border-slate-800/60">
-        <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center text-white"><i class="fa-solid fa-network-wired text-accent mr-3"></i>Métier Visé & Organisation</h2>
-        <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6">
-            <div>
-                <h3 class="text-xl font-bold text-white mb-2">Administrateur Réseau</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    L'administrateur réseaux met en place et supervise l'infrastructure de communication d'une entreprise. Il assure la connectivité, la performance et la sécurité des flux de données face aux enjeux modernes.
-                </p>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4 text-center text-white"><i class="fa-solid fa-network-wired text-accent mr-3"></i>Métiers Visés & Organisation</h2>
+        <p class="text-center text-slate-400 text-sm mb-12">Les métiers vers lesquels je me dirige, avec la cartographie de leurs missions et compétences</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- ===== Métier 1 : Administrateur Réseau ===== -->
+            <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 flex flex-col gap-5">
+                <div>
+                    <span class="text-xs font-semibold px-2 py-1 bg-slate-900 rounded text-accent uppercase tracking-wider">Métier visé</span>
+                    <h3 class="text-xl font-bold text-white mt-3 mb-2">Administrateur Réseau</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        L'administrateur réseaux met en place et supervise l'infrastructure de communication d'une entreprise. Il assure la connectivité, la performance et la sécurité des flux de données face aux enjeux modernes.
+                    </p>
+                </div>
+                <div class="mt-auto border border-dashed border-slate-700 rounded-xl p-5 bg-slate-900/50 text-center">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-accent mb-3">Analyse du métier (Carte Heuristique)</h4>
+                    <p class="text-xs text-slate-400 mb-4">Cliquez ci-dessous pour visualiser la cartographie complète des compétences et missions du métier.</p>
+                    <button type="button" data-src="carte_heuristique.png" data-titre="Carte Heuristique — Administrateur Réseau"
+                        class="carte-btn group relative block w-full aspect-video bg-slate-800 rounded-lg overflow-hidden border border-slate-700 shadow-lg hover:border-accent transition duration-300">
+                        <img src="carte_heuristique.png" alt="Carte Heuristique Administrateur Réseau" class="w-full h-full object-cover">
+                        <div class="ok-content absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 group-hover:bg-slate-950/40 transition">
+                            <i class="fa-solid fa-diagram-project text-3xl text-accent mb-2 group-hover:scale-110 transition duration-300"></i>
+                            <span class="text-sm font-medium text-slate-200">Voir la Carte Heuristique</span>
+                            <span class="text-xs text-slate-500 mt-1">Format Image / PNG</span>
+                        </div>
+                        <div class="missing-content absolute inset-0 flex-col items-center justify-center text-center p-4">
+                            <i class="fa-solid fa-image text-3xl text-slate-600 mb-2"></i>
+                            <span class="text-sm font-medium text-slate-400">Carte heuristique à venir</span>
+                        </div>
+                    </button>
+                </div>
             </div>
-            
-            <div class="border border-dashed border-slate-700 rounded-xl p-6 bg-slate-900/50 text-center">
-                <h4 class="text-sm font-bold uppercase tracking-wider text-accent mb-4">Analyse du métier (Carte Heuristique)</h4>
-                <p class="text-xs text-slate-400 mb-4">Cliquez ci-dessous pour visualiser la cartographie complète des compétences et missions du métier.</p>
-                
-                <button onclick="openLightbox()" class="group relative block w-full max-w-md mx-auto aspect-video bg-slate-800 rounded-lg overflow-hidden border border-slate-700 shadow-lg hover:border-accent transition duration-300">
-                    <img src="carte_heuristique.png" alt="Carte Heuristique" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 group-hover:bg-slate-950/40 transition">
-                        <i class="fa-solid fa-diagram-project text-3xl text-accent mb-2 group-hover:scale-110 transition duration-300"></i>
-                        <span class="text-sm font-medium text-slate-200">Voir la Carte Heuristique</span>
-                        <span class="text-xs text-slate-500 mt-1">Format Image / PNG</span>
-                    </div>
-                </button>
+
+            <!-- ===== Métier 2 : Architecte Réseau ===== -->
+            <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 flex flex-col gap-5">
+                <div>
+                    <span class="text-xs font-semibold px-2 py-1 bg-slate-900 rounded text-accent uppercase tracking-wider">Métier visé</span>
+                    <h3 class="text-xl font-bold text-white mt-3 mb-2">Architecte Réseau</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        L'architecte réseau conçoit l'infrastructure réseau d'une organisation. Il définit les choix techniques (topologie, équipements, protocoles, sécurité) en fonction des besoins métiers et veille à son évolutivité et à sa résilience.
+                    </p>
+                </div>
+                <div class="mt-auto border border-dashed border-slate-700 rounded-xl p-5 bg-slate-900/50 text-center">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-accent mb-3">Analyse du métier (Carte Heuristique)</h4>
+                    <p class="text-xs text-slate-400 mb-4">Cliquez ci-dessous pour visualiser la cartographie complète des compétences et missions du métier.</p>
+                    <!-- Dépose l'image "carte_architecte_reseau.png" à la racine du dépôt : elle apparaîtra ici automatiquement -->
+                    <button type="button" data-src="carte_architecte_reseau.png" data-titre="Carte Heuristique — Architecte Réseau"
+                        class="carte-btn group relative block w-full aspect-video bg-slate-800 rounded-lg overflow-hidden border border-slate-700 shadow-lg hover:border-accent transition duration-300">
+                        <img src="carte_architecte_reseau.png" alt="Carte Heuristique Architecte Réseau" class="w-full h-full object-cover">
+                        <div class="ok-content absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 group-hover:bg-slate-950/40 transition">
+                            <i class="fa-solid fa-diagram-project text-3xl text-accent mb-2 group-hover:scale-110 transition duration-300"></i>
+                            <span class="text-sm font-medium text-slate-200">Voir la Carte Heuristique</span>
+                            <span class="text-xs text-slate-500 mt-1">Format Image / PNG</span>
+                        </div>
+                        <div class="missing-content absolute inset-0 flex-col items-center justify-center text-center p-4">
+                            <i class="fa-solid fa-image text-3xl text-slate-600 mb-2"></i>
+                            <span class="text-sm font-medium text-slate-400">Carte heuristique à venir</span>
+                        </div>
+                    </button>
+                </div>
             </div>
+
         </div>
     </section>
 
@@ -232,27 +283,8 @@
 
     <section id="realisations" class="py-20 px-6 max-w-4xl mx-auto border-t border-slate-800/60">
         <h2 class="text-2xl md:text-3xl font-bold mb-4 text-center text-white"><i class="fa-solid fa-folder-open text-accent mr-3"></i>Travaux & Réalisations</h2>
-        <p class="text-center text-slate-400 text-sm mb-12">Projets réalisés ou planifiés au cours de la formation</p>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="bg-cardbg border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition shadow-md">
-                <div>
-                    <span class="text-xs font-semibold px-2 py-1 bg-slate-900 rounded text-accent uppercase tracking-wider">Professionnel</span>
-                    <h3 class="text-lg font-bold text-white mt-3">Stage de 1ère année</h3>
-                    <p class="text-sm text-slate-400 mt-2">Stage de quatre semaines à la SNCF dans une équipe d'architecte réseaux.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-500 italic">Contenu en cours de préparation</div>
-            </div>
-
-            <div class="bg-cardbg border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition shadow-md">
-                <div>
-                    <span class="text-xs font-semibold px-2 py-1 bg-slate-900 rounded text-accent uppercase tracking-wider">Académique</span>
-                    <h3 class="text-lg font-bold text-white mt-3">Atelier Professionnel 2</h3>
-                    <p class="text-sm text-slate-400 mt-2">Mise en situation pratique de déploiement et d'administration d'infrastructures système et réseau.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-500 italic">Contenu en cours de préparation</div>
-            </div>
-        </div>
+        <p class="text-center text-slate-400 text-sm mb-12">Projets menés à l'école et en entreprise au cours de la formation</p>
+        <div id="realisations-content" class="space-y-16"></div>
     </section>
 
     <section id="veille" class="py-20 px-6 max-w-4xl mx-auto border-t border-slate-800/60">
@@ -319,16 +351,19 @@
             <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="max-w-4xl w-full bg-slate-900 p-4 border border-slate-800 rounded-xl text-center space-y-4">
-            <h3 class="text-md font-bold text-white">Carte Heuristique — Architecte Réseau</h3>
+            <h3 id="lbTitle" class="text-md font-bold text-white">Carte Heuristique</h3>
             <div class="aspect-video bg-slate-800 rounded border border-slate-700 flex items-center justify-center overflow-hidden">
-                <img src="carte_heuristique.png" alt="Carte Heuristique Architecte Réseau" class="max-h-[70vh] mx-auto object-contain">
+                <img id="lbImg" src="" alt="Carte heuristique" class="max-h-[70vh] mx-auto object-contain">
             </div>
         </div>
     </div>
 
     <script>
-        function openLightbox() {
+        function openLightbox(src, titre) {
             const lb = document.getElementById('lightbox');
+            document.getElementById('lbImg').src = src;
+            document.getElementById('lbImg').alt = titre;
+            document.getElementById('lbTitle').textContent = titre;
             lb.classList.remove('lb-out', 'hidden');
         }
         function closeLightbox() {
@@ -339,6 +374,168 @@
         }
         document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+
+    <script>
+    /* =====================================================================
+       CONTENU DE LA SECTION "TRAVAUX & RÉALISATIONS"
+       Pour ajouter un document à un projet :
+         1) dépose le fichier dans le dossier "docs/" du dépôt GitHub
+         2) ajoute une ligne dans la liste  docs: [ ... ]  du projet :
+              { label: 'Rapport Proxmox', fichier: 'docs/rapport_proxmox.pdf' },
+       ===================================================================== */
+    const REALISATIONS = {
+
+        /* ---------- PROJETS SCOLAIRES ---------- */
+        scolaire: [
+            {
+                badge: 'Atelier de professionnalisation',
+                icone: 'fa-server',
+                titre: 'Installation et configuration de Proxmox VE',
+                description: "Mise en place d'une plateforme de virtualisation : installation de l'hyperviseur Proxmox VE sur un serveur physique, configuration du réseau et du stockage, puis création et administration de machines virtuelles.",
+                tags: ['Proxmox VE', 'Virtualisation', 'Serveur', 'Réseau'],
+                docs: [
+                    // { label: 'Compte rendu — Proxmox', fichier: 'docs/proxmox_compte_rendu.pdf' },
+                ]
+            },
+            {
+                badge: 'Atelier de professionnalisation',
+                icone: 'fa-headset',
+                titre: 'Déploiement de GLPI sur le serveur Proxmox',
+                description: "Installation de la solution de gestion de parc et de helpdesk GLPI dans une machine virtuelle hébergée sur le serveur Proxmox : mise en place de la pile Apache / MariaDB / PHP, configuration de l'application, gestion des tickets et de l'inventaire.",
+                tags: ['GLPI', 'Apache 2', 'MariaDB', 'Helpdesk'],
+                docs: [
+                    // { label: 'Procédure d\'installation GLPI', fichier: 'docs/glpi_installation.pdf' },
+                ]
+            }
+        ],
+
+        /* ---------- STAGE DE 1ÈRE ANNÉE ---------- */
+        stage: {
+            badge: 'Stage · 1ère année',
+            titre: 'Stage à la SNCF',
+            description: "Stage de quatre semaines à la SNCF, au sein d'une équipe d'architectes réseaux.",
+            docs: [
+                // { label: 'Rapport de stage', fichier: 'docs/rapport_stage.pdf' },
+            ],
+            projet: {
+                icone: 'fa-diagram-project',
+                titre: 'Projet réalisé pendant le stage',
+                description: 'Contenu en cours de préparation.',
+                tags: [],
+                docs: [
+                    // { label: 'Présentation du projet', fichier: 'docs/projet_stage.pdf' },
+                ]
+            }
+        },
+
+        /* ---------- ALTERNANCE · 2ÈME ANNÉE ---------- */
+        alternance: {
+            badge: 'Alternance · 2ème année',
+            titre: 'Projets en alternance',
+            description: "Projets menés en entreprise dans le cadre de mon alternance en deuxième année de BTS SIO option SISR.",
+            projets: [
+                {
+                    icone: 'fa-diagram-project',
+                    titre: 'Projet 1',
+                    description: 'Contenu en cours de préparation.',
+                    tags: [],
+                    docs: [
+                        // { label: 'Documentation projet 1', fichier: 'docs/alternance_projet1.pdf' },
+                    ]
+                },
+                {
+                    icone: 'fa-diagram-project',
+                    titre: 'Projet 2',
+                    description: 'Contenu en cours de préparation.',
+                    tags: [],
+                    docs: [
+                        // { label: 'Documentation projet 2', fichier: 'docs/alternance_projet2.pdf' },
+                    ]
+                }
+            ]
+        }
+    };
+
+    /* ===================== Rendu (pas besoin d'y toucher) ===================== */
+    (() => {
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const ICONES_FICHIERS = { pdf: 'fa-file-pdf', doc: 'fa-file-word', docx: 'fa-file-word', xls: 'fa-file-excel', xlsx: 'fa-file-excel',
+            ppt: 'fa-file-powerpoint', pptx: 'fa-file-powerpoint', zip: 'fa-file-zipper', png: 'fa-file-image', jpg: 'fa-file-image',
+            jpeg: 'fa-file-image', txt: 'fa-file-lines', md: 'fa-file-lines' };
+
+        const docsHTML = docs => {
+            if (!docs || !docs.length) {
+                return '<p class="text-xs text-slate-500 italic">Aucun document pour le moment</p>';
+            }
+            return '<ul class="space-y-2">' + docs.map(d => {
+                const ext = (d.fichier.split('.').pop() || '').toLowerCase();
+                const ico = ICONES_FICHIERS[ext] || 'fa-file';
+                return '<li><a href="' + esc(encodeURI(d.fichier)) + '" target="_blank" rel="noopener" ' +
+                    'class="doc-link flex items-center gap-3 text-sm text-slate-300 hover:text-accent bg-slate-900/60 border border-slate-800 hover:border-accent/60 rounded-lg px-3 py-2">' +
+                    '<i class="fa-solid ' + ico + ' text-accent"></i><span class="flex-1 truncate">' + esc(d.label) + '</span>' +
+                    '<span class="text-[10px] uppercase tracking-wider text-slate-500">' + esc(ext) + '</span>' +
+                    '<i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i></a></li>';
+            }).join('') + '</ul>';
+        };
+
+        const tagsHTML = tags => (tags && tags.length)
+            ? '<div class="flex flex-wrap gap-2 mt-4">' + tags.map(t =>
+                '<span class="text-xs px-2 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">' + esc(t) + '</span>').join('') + '</div>'
+            : '';
+
+        const carteProjet = (p, lift = true) =>
+            '<article class="rv ' + (lift ? 'lift ' : '') + 'bg-cardbg border border-slate-800 rounded-xl p-6 flex flex-col shadow-md">' +
+                (p.badge ? '<span class="self-start text-xs font-semibold px-2 py-1 bg-slate-900 rounded text-accent uppercase tracking-wider">' + esc(p.badge) + '</span>' : '') +
+                '<h4 class="text-lg font-bold text-white ' + (p.badge ? 'mt-3' : '') + '"><i class="fa-solid ' + esc(p.icone || 'fa-diagram-project') + ' text-accent mr-2"></i>' + esc(p.titre) + '</h4>' +
+                '<p class="text-sm text-slate-400 mt-2 leading-relaxed">' + esc(p.description) + '</p>' +
+                tagsHTML(p.tags) +
+                '<div class="mt-auto pt-5"><div class="pt-4 border-t border-slate-800/80">' +
+                    '<h5 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3"><i class="fa-solid fa-paperclip mr-2"></i>Documents</h5>' +
+                    docsHTML(p.docs) +
+                '</div></div>' +
+            '</article>';
+
+        const enTete = (icone, titre, sousTitre) =>
+            '<div class="rv flex items-center gap-4 mb-6">' +
+                '<span class="w-11 h-11 shrink-0 rounded-xl bg-accent/10 border border-accent/20 text-accent flex items-center justify-center"><i class="fa-solid ' + icone + '"></i></span>' +
+                '<div><h3 class="text-xl font-bold text-white">' + titre + '</h3><p class="text-xs text-slate-400">' + sousTitre + '</p></div>' +
+            '</div>';
+
+        const boite = (b, contenuHTML) =>
+            '<div class="rv bg-slate-900/40 border border-slate-800 rounded-2xl p-5 md:p-7 space-y-6">' +
+                '<div><span class="text-xs font-semibold px-2 py-1 bg-slate-900 rounded text-accent uppercase tracking-wider">' + esc(b.badge) + '</span>' +
+                '<h4 class="text-xl font-bold text-white mt-3">' + esc(b.titre) + '</h4>' +
+                '<p class="text-sm text-slate-400 mt-2 leading-relaxed">' + esc(b.description) + '</p></div>' +
+                contenuHTML +
+            '</div>';
+
+        const R = REALISATIONS;
+        let html = '';
+
+        // 1) Projets scolaires
+        html += '<div>' + enTete('fa-graduation-cap', 'Projets scolaires', 'Ateliers de professionnalisation — BTS SIO option SISR') +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">' + R.scolaire.map(p => carteProjet(p)).join('') + '</div></div>';
+
+        // 2) Projets en entreprise
+        const stageDocs = (R.stage.docs && R.stage.docs.length)
+            ? '<div><h5 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3"><i class="fa-solid fa-paperclip mr-2"></i>Documents du stage</h5>' + docsHTML(R.stage.docs) + '</div>' : '';
+        html += '<div>' + enTete('fa-building', 'Projets en entreprise', 'Stage et alternance') + '<div class="space-y-6">' +
+            boite(R.stage, '<div class="grid grid-cols-1">' + carteProjet(R.stage.projet, false) + '</div>' + stageDocs) +
+            boite(R.alternance, '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">' + R.alternance.projets.map(p => carteProjet(p, false)).join('') + '</div>') +
+        '</div></div>';
+
+        document.getElementById('realisations-content').innerHTML = html;
+
+        // Cartes heuristiques : clic = agrandir ; image absente = message "à venir"
+        document.querySelectorAll('.carte-btn').forEach(btn => {
+            const img = btn.querySelector('img');
+            const manquante = () => btn.classList.add('missing');
+            if (img.complete && !img.naturalWidth) manquante();
+            img.addEventListener('error', manquante);
+            btn.addEventListener('click', () => { if (!btn.classList.contains('missing')) openLightbox(btn.dataset.src, btn.dataset.titre); });
+        });
+    })();
     </script>
 
     <script>
@@ -364,6 +561,11 @@
                 reveal($$(':scope > .grid > div', sec), 130, 150);
                 reveal($$(':scope .pl-8', sec), 160, 100);
                 reveal($$(':scope > .bg-cardbg, :scope > form', sec), 0, 150);
+                const rang = new Map();
+                $$('.rv', sec).forEach(el => {
+                    const n = rang.get(el.parentElement) || 0; rang.set(el.parentElement, n + 1);
+                    reveal([el], 0, 100 + n * 130);
+                });
             });
             $$('#competences ul').forEach(ul => reveal($$('li', ul), 90, 350));
         }
