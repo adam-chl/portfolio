@@ -19,12 +19,102 @@
             }
         }
     </script>
+
+    <style>
+        html { scroll-padding-top: 72px; }
+
+        /* ---------- Fond réseau (canvas) ---------- */
+        #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+        /* ---------- Barre de progression + halo curseur ---------- */
+        #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform: scaleX(0); transform-origin: 0 50%;
+            background: linear-gradient(90deg, #06b6d4, #67e8f9); box-shadow: 0 0 12px rgba(6,182,212,.7); }
+        #glow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; z-index: 0; pointer-events: none;
+            background: radial-gradient(circle, rgba(6,182,212,.10), transparent 60%); opacity: 0; transition: opacity .4s; will-change: transform; }
+
+        /* ---------- Apparition au scroll ---------- */
+        .reveal { opacity: 0; }
+        .reveal.in { opacity: 1; animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0ms); }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+        /* Trait animé sous les titres de section */
+        .title-line::after { content: ''; display: block; width: 0; height: 3px; margin: 14px auto 0; border-radius: 3px;
+            background: #06b6d4; box-shadow: 0 0 10px rgba(6,182,212,.6); transition: width .9s .35s cubic-bezier(.2,.7,.2,1); }
+        .title-line.in::after { width: 64px; }
+
+        /* ---------- Héros ---------- */
+        .avatar { animation: float 5s ease-in-out infinite, pulseGlow 3s ease-in-out infinite; }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(6,182,212,.45); } 50% { box-shadow: 0 0 0 18px rgba(6,182,212,0); } }
+        .shimmer-text { background: linear-gradient(90deg, #ffffff, #67e8f9, #94a3b8, #ffffff); background-size: 250% 100%;
+            -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 7s linear infinite; }
+        @keyframes shimmer { to { background-position: -250% 0; } }
+        .caret::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 4px; vertical-align: -0.12em; background: #06b6d4; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .scroll-hint { animation: bounce 1.8s ease-in-out infinite; }
+        @keyframes bounce { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 10px); } }
+
+        /* ---------- Navigation ---------- */
+        #nav.scrolled { box-shadow: 0 10px 30px -12px rgba(0,0,0,.6); }
+        .nav-link { position: relative; padding-bottom: 4px; }
+        .nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #06b6d4;
+            transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s ease; }
+        .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+        .nav-link.active { color: #06b6d4; }
+
+        /* ---------- Cartes / boutons ---------- */
+        .lift { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease !important; }
+        .lift:hover { transform: translateY(-6px); border-color: rgba(6,182,212,.6) !important; box-shadow: 0 22px 40px -18px rgba(6,182,212,.35); }
+        .shine::after { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 3.5s ease-in-out infinite; }
+        @keyframes shine { 0%, 60% { left: -75%; } 100% { left: 130%; } }
+        button[type=submit]:active, .shine:active { transform: scale(.97); }
+        input:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(6,182,212,.18); }
+
+        /* ---------- Lightbox ---------- */
+        #lightbox:not(.hidden) { animation: lbFade .25s ease; }
+        #lightbox:not(.hidden) > div { animation: lbPop .35s cubic-bezier(.2,.8,.2,1); }
+        #lightbox.lb-out { animation: lbFadeOut .2s ease forwards; }
+        @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes lbFadeOut { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes lbPop { from { opacity: 0; transform: scale(.92) translateY(20px); } to { opacity: 1; transform: none; } }
+
+        /* ---------- Bouton retour en haut ---------- */
+        #toTop { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 44px; height: 44px; border-radius: 9999px;
+            background: #06b6d4; color: #020617; display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; box-shadow: 0 10px 25px -8px rgba(6,182,212,.6); }
+        #toTop.show { opacity: 1; transform: none; pointer-events: auto; }
+        #toTop:hover { transform: translateY(-3px); }
+
+        /* ---------- Accessibilité : on coupe les animations si demandé par l'OS ---------- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .reveal { opacity: 1 !important; }
+            .title-line::after { width: 64px; }
+        }
+    </style>
 </head>
 <body class="bg-darkbg text-slate-100 font-sans antialiased">
 
-    <nav class="sticky top-0 z-40 bg-darkbg/90 backdrop-blur border-b border-slate-800 py-4 px-6 flex justify-between items-center">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="glow" aria-hidden="true"></div>
+    <a href="#accueil" id="toTop" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <nav id="nav" class="sticky top-0 z-40 bg-darkbg/90 backdrop-blur border-b border-slate-800 py-4 px-6 flex justify-between items-center transition-shadow duration-300">
         <span class="text-xl font-bold tracking-wider text-accent">A.CHELLAOUI</span>
         <div class="hidden md:flex space-x-6 text-sm font-medium">
+            <a href="#accueil" class="nav-link hover:text-accent transition">Accueil</a>
+            <a href="#parcours" class="nav-link hover:text-accent transition">Parcours</a>
+            <a href="#competences" class="nav-link hover:text-accent transition">Compétences</a>
+            <a href="#realisations" class="nav-link hover:text-accent transition">Réalisations</a>
+            <a href="#veille" class="nav-link hover:text-accent transition">Veille</a>
+            <a href="#contact" class="nav-link hover:text-accent transition">Contact</a>
+        </div>
+        <button id="burger" class="md:hidden text-slate-300 hover:text-accent text-xl" aria-label="Ouvrir le menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div id="mobileMenu" class="hidden absolute top-full left-0 right-0 bg-darkbg/95 backdrop-blur border-b border-slate-800 flex-col px-6 py-4 space-y-3 text-sm font-medium md:hidden">
             <a href="#accueil" class="hover:text-accent transition">Accueil</a>
             <a href="#parcours" class="hover:text-accent transition">Parcours</a>
             <a href="#competences" class="hover:text-accent transition">Compétences</a>
@@ -34,13 +124,13 @@
         </div>
     </nav>
 
-    <header id="accueil" class="min-h-screen flex items-center justify-center px-6 pt-12">
+    <header id="accueil" class="relative min-h-screen flex items-center justify-center px-6 pt-12">
         <div class="max-w-4xl mx-auto text-center space-y-6">
-            <div class="w-32 h-32 mx-auto rounded-full border-4 border-accent overflow-hidden bg-slate-800 flex items-center justify-center">
+            <div class="avatar w-32 h-32 mx-auto rounded-full border-4 border-accent overflow-hidden bg-slate-800 flex items-center justify-center">
                 <i class="fa-solid fa-user-tie text-5xl text-slate-400"></i>
             </div>
             <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">CHELLAOUI SAUNOIS Adam</span>
+                <span class="shimmer-text">CHELLAOUI SAUNOIS Adam</span>
             </h1>
             <p class="text-xl md:text-2xl text-accent font-semibold tracking-wide uppercase">
                 Étudiant en informatique — Systèmes et Réseaux
@@ -52,12 +142,15 @@
                     Issu d'un Bac général spécialité Mathématiques et Sciences de l'Ingénieur (SI), j'ai développé une forte appétence pour l'architecture des systèmes. Actuellement en première année de BTS SIO (Services Informatiques aux Organisations), je me spécialise dans l'option SISR. Mon objectif professionnel à terme est d'évoluer vers le métier d'Architecte ou d'Administrateur Réseau, afin de concevoir, gérer et sécuriser les infrastructures de demain.
                 </p>
                 <div class="mt-6 text-center">
-                    <a href="cv_adam_chellaoui.pdf" target="_blank" class="inline-flex items-center gap-2 bg-accent hover:bg-cyan-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl transition text-sm">
+                    <a href="cv_adam_chellaoui.pdf" target="_blank" class="shine relative overflow-hidden inline-flex items-center gap-2 bg-accent hover:bg-cyan-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl transition text-sm">
                         <i class="fa-solid fa-file-pdf"></i> Télécharger mon CV (PDF)
                     </a>
                 </div>
             </div>
         </div>
+        <a href="#parcours" class="scroll-hint hidden md:block absolute bottom-6 left-1/2 text-slate-500 hover:text-accent transition" aria-label="Défiler vers le bas">
+            <i class="fa-solid fa-chevron-down text-xl"></i>
+        </a>
     </header>
 
     <section id="parcours" class="py-20 px-6 max-w-4xl mx-auto border-t border-slate-800/60">
@@ -65,6 +158,7 @@
         <div class="relative border-l-2 border-slate-700 ml-4 md:ml-6 space-y-12">
             <div class="relative pl-8">
                 <div class="absolute -left-[9px] top-1 bg-accent w-4 h-4 rounded-full border-4 border-darkbg"></div>
+                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent animate-ping opacity-60"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-accent">2025 - Présent</span>
                 <h3 class="text-lg font-bold text-white mt-1">BTS SIO Option SISR</h3>
                 <p class="text-sm text-slate-400 font-medium">CNED/ Centre national d'enseignement à distance </p>
@@ -234,17 +328,147 @@
 
     <script>
         function openLightbox() {
-            document.getElementById('lightbox').classList.remove('hidden');
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('lb-out', 'hidden');
         }
         function closeLightbox() {
-            document.getElementById('lightbox').classList.add('hidden');
+            const lb = document.getElementById('lightbox');
+            if (lb.classList.contains('hidden')) return;
+            lb.classList.add('lb-out');
+            setTimeout(() => { lb.classList.add('hidden'); lb.classList.remove('lb-out'); }, 200);
         }
-        window.onclick = function(event) {
-            const lightbox = document.getElementById('lightbox');
-            if (event.target == lightbox) {
-                closeLightbox();
+        document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+
+    <script>
+    (() => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+        /* ===== Apparition au scroll (avec décalage progressif) ===== */
+        if (!reduce) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            const reveal = (els, step = 100, base = 0) => els.forEach((el, i) => {
+                el.classList.add('reveal');
+                el.style.setProperty('--d', (base + i * step) + 'ms');
+                io.observe(el);
+            });
+            reveal($$('header .max-w-4xl > *'), 140, 100);
+            $$('section').forEach(sec => {
+                const h2 = $('h2', sec); if (h2) { h2.classList.add('title-line'); reveal([h2]); }
+                reveal($$(':scope > p', sec), 0, 120);
+                reveal($$(':scope > .grid > div', sec), 130, 150);
+                reveal($$(':scope .pl-8', sec), 160, 100);
+                reveal($$(':scope > .bg-cardbg, :scope > form', sec), 0, 150);
+            });
+            $$('#competences ul').forEach(ul => reveal($$('li', ul), 90, 350));
+        }
+
+        /* ===== Machine à écrire sur le sous-titre ===== */
+        const tw = $('header p.text-accent');
+        if (tw && !reduce) {
+            const full = tw.textContent.trim();
+            tw.style.minHeight = tw.offsetHeight + 'px';
+            tw.textContent = '';
+            const span = document.createElement('span'); span.className = 'caret'; tw.appendChild(span);
+            let i = 0;
+            setTimeout(function type() {
+                span.textContent = full.slice(0, ++i);
+                if (i < full.length) setTimeout(type, 45);
+            }, 800);
+        }
+
+        /* ===== Nav : lien actif, ombre, progression, retour en haut ===== */
+        const nav = $('#nav'), bar = $('#progress'), toTop = $('#toTop');
+        const onScroll = () => {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+            nav.classList.toggle('scrolled', scrollY > 10);
+            toTop.classList.toggle('show', scrollY > 600);
+        };
+        addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+        const links = $$('#nav .hidden.md\\:flex a');
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        $$('header[id], section[id]').forEach(s => spy.observe(s));
+
+        /* ===== Menu mobile ===== */
+        const burger = $('#burger'), menu = $('#mobileMenu');
+        const setMenu = open => {
+            menu.classList.toggle('hidden', !open); menu.classList.toggle('flex', open);
+            burger.setAttribute('aria-expanded', open);
+            burger.firstElementChild.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        };
+        burger.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+        $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+        /* ===== Halo qui suit la souris ===== */
+        const glow = $('#glow');
+        if (!reduce && matchMedia('(pointer: fine)').matches) {
+            addEventListener('mousemove', e => {
+                glow.style.opacity = 1;
+                glow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+            }, { passive: true });
+            document.addEventListener('mouseleave', () => glow.style.opacity = 0);
+        }
+
+        /* ===== Fond animé : réseau de nœuds reliés (clin d'œil à SISR) ===== */
+        const c = $('#bg'), ctx = c.getContext('2d');
+        let w, h, pts = [];
+        const mouse = { x: -9999, y: -9999 };
+        addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+        addEventListener('mouseout', () => { mouse.x = mouse.y = -9999; });
+
+        function resize() {
+            const dpr = Math.min(devicePixelRatio || 1, 2);
+            w = innerWidth; h = innerHeight;
+            c.width = w * dpr; c.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const n = Math.min(85, Math.floor(w * h / 16000));
+            pts = Array.from({ length: n }, () => ({
+                x: Math.random() * w, y: Math.random() * h,
+                vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4
+            }));
+        }
+        function draw(move) {
+            ctx.clearRect(0, 0, w, h);
+            for (const p of pts) {
+                if (move) {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                }
+                ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.2832);
+                ctx.fillStyle = 'rgba(6,182,212,.55)'; ctx.fill();
+            }
+            for (let i = 0; i < pts.length; i++) {
+                for (let j = i + 1; j < pts.length; j++) {
+                    const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.hypot(dx, dy);
+                    if (d < 130) {
+                        ctx.strokeStyle = 'rgba(6,182,212,' + (0.18 * (1 - d / 130)) + ')';
+                        ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+                    }
+                }
+                const mx = pts[i].x - mouse.x, my = pts[i].y - mouse.y, md = Math.hypot(mx, my);
+                if (md < 170) {
+                    ctx.strokeStyle = 'rgba(103,232,249,' + (0.5 * (1 - md / 170)) + ')';
+                    ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+                }
             }
         }
+        resize();
+        addEventListener('resize', resize);
+        if (reduce) { draw(false); } else { (function loop() { draw(true); requestAnimationFrame(loop); })(); }
+    })();
     </script>
 </body>
 </html>
