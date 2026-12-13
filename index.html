@@ -172,9 +172,12 @@
                 <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent animate-ping opacity-60"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-accent">2025 - Présent</span>
                 <h3 class="text-lg font-bold text-white mt-1">BTS SIO Option SISR</h3>
-                <p class="text-sm text-slate-400 font-medium">CNED/ Centre national d'enseignement à distance </p>
+                <p class="text-sm text-slate-400 font-medium">IPSSI — École d'informatique et de cybersécurité</p>
                 <p class="text-sm text-slate-400 mt-2 leading-relaxed">
                     Formation axée sur l'administration des systèmes et des réseaux, la sécurité des infrastructures, le support utilisateur et le déploiement de services applicatifs.
+                </p>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                    L'IPSSI est une école privée créée en 1998, spécialisée en informatique et cybersécurité. La formation se fait en initial en 1ère année, puis en alternance en 2ème année.
                 </p>
             </div>
             <div class="relative pl-8">
@@ -207,13 +210,13 @@
                 <div class="mt-auto border border-dashed border-slate-700 rounded-xl p-5 bg-slate-900/50 text-center">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-accent mb-3">Analyse du métier (Carte Heuristique)</h4>
                     <p class="text-xs text-slate-400 mb-4">Cliquez ci-dessous pour visualiser la cartographie complète des compétences et missions du métier.</p>
-                    <button type="button" data-src="carte_heuristique.png" data-titre="Carte Heuristique — Administrateur Réseau"
+                    <button type="button" data-src="Carte%20heuristique%20Admin%20Reseau.jpeg" data-titre="Carte Heuristique — Administrateur Réseau"
                         class="carte-btn group relative block w-full aspect-video bg-slate-800 rounded-lg overflow-hidden border border-slate-700 shadow-lg hover:border-accent transition duration-300">
-                        <img src="carte_heuristique.png" alt="Carte Heuristique Administrateur Réseau" class="w-full h-full object-cover">
+                        <img src="Carte%20heuristique%20Admin%20Reseau.jpeg" alt="Carte Heuristique Administrateur Réseau" class="w-full h-full object-cover">
                         <div class="ok-content absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 group-hover:bg-slate-950/40 transition">
                             <i class="fa-solid fa-diagram-project text-3xl text-accent mb-2 group-hover:scale-110 transition duration-300"></i>
                             <span class="text-sm font-medium text-slate-200">Voir la Carte Heuristique</span>
-                            <span class="text-xs text-slate-500 mt-1">Format Image / PNG</span>
+                            <span class="text-xs text-slate-500 mt-1">Format Image / JPEG</span>
                         </div>
                         <div class="missing-content absolute inset-0 flex-col items-center justify-center text-center p-4">
                             <i class="fa-solid fa-image text-3xl text-slate-600 mb-2"></i>
@@ -235,14 +238,13 @@
                 <div class="mt-auto border border-dashed border-slate-700 rounded-xl p-5 bg-slate-900/50 text-center">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-accent mb-3">Analyse du métier (Carte Heuristique)</h4>
                     <p class="text-xs text-slate-400 mb-4">Cliquez ci-dessous pour visualiser la cartographie complète des compétences et missions du métier.</p>
-                    <!-- Dépose l'image "carte_architecte_reseau.png" à la racine du dépôt : elle apparaîtra ici automatiquement -->
-                    <button type="button" data-src="carte_architecte_reseau.png" data-titre="Carte Heuristique — Architecte Réseau"
+                    <button type="button" data-src="Carte%20heuristique%20Architecte%20Reseau.jpeg" data-titre="Carte Heuristique — Architecte Réseau"
                         class="carte-btn group relative block w-full aspect-video bg-slate-800 rounded-lg overflow-hidden border border-slate-700 shadow-lg hover:border-accent transition duration-300">
-                        <img src="carte_architecte_reseau.png" alt="Carte Heuristique Architecte Réseau" class="w-full h-full object-cover">
+                        <img src="Carte%20heuristique%20Architecte%20Reseau.jpeg" alt="Carte Heuristique Architecte Réseau" class="w-full h-full object-cover">
                         <div class="ok-content absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 group-hover:bg-slate-950/40 transition">
                             <i class="fa-solid fa-diagram-project text-3xl text-accent mb-2 group-hover:scale-110 transition duration-300"></i>
                             <span class="text-sm font-medium text-slate-200">Voir la Carte Heuristique</span>
-                            <span class="text-xs text-slate-500 mt-1">Format Image / PNG</span>
+                            <span class="text-xs text-slate-500 mt-1">Format Image / JPEG</span>
                         </div>
                         <div class="missing-content absolute inset-0 flex-col items-center justify-center text-center p-4">
                             <i class="fa-solid fa-image text-3xl text-slate-600 mb-2"></i>
@@ -395,17 +397,17 @@
                 description: "Mise en place d'une plateforme de virtualisation : installation de l'hyperviseur Proxmox VE sur un serveur physique, configuration du réseau et du stockage, puis création et administration de machines virtuelles.",
                 tags: ['Proxmox VE', 'Virtualisation', 'Serveur', 'Réseau'],
                 docs: [
-                    { label: "Installation de Proxmox VE — captures d'écran", fichier: 'proxmox_captures.docx' },
+                    { label: "Installation de Proxmox VE — procédure en captures d'écran", fichier: 'Doc_proxmox_installation.pdf' },
                 ]
             },
             {
                 badge: 'Atelier de professionnalisation',
-                icone: 'fa-headset',
-                titre: 'Déploiement de GLPI sur le serveur Proxmox',
-                description: "Installation de la solution de gestion de parc et de helpdesk GLPI dans une machine virtuelle hébergée sur le serveur Proxmox : mise en place de la pile Apache / MariaDB / PHP, configuration de l'application, gestion des tickets et de l'inventaire.",
-                tags: ['GLPI', 'Apache 2', 'MariaDB', 'Helpdesk'],
+                icone: 'fa-sitemap',
+                titre: "Installation d'Active Directory",
+                description: "Mise en place d'un service d'annuaire Active Directory sous Windows Server : attribution d'une adresse IP statique, installation du rôle AD DS, puis promotion du serveur en contrôleur de domaine (nouvelle forêt avec DNS et catalogue global).",
+                tags: ['Active Directory', 'Windows Server', 'AD DS', 'DNS'],
                 docs: [
-                    // { label: 'Procédure d\'installation GLPI', fichier: 'docs/glpi_installation.pdf' },
+                    { label: "Procédure de mise en place d'Active Directory", fichier: 'ACTIVE DIRECTORY PORTFOLIO (1).pdf' },
                 ]
             }
         ],
